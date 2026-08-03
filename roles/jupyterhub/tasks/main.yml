@@ -1,0 +1,12 @@
+---
+- name: Install JupyterHub dependencies
+  ansible.builtin.import_tasks:
+    file: install.yml
+
+- name: Configure JupyterHub
+  ansible.builtin.import_tasks:
+    file: configure.yml
+
+- name: Configure systemd service
+  ansible.builtin.import_tasks:
+    file: systemd.yml

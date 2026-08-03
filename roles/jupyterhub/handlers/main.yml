@@ -1,0 +1,6 @@
+---
+# handlers file for roles/jupyterhub
+- name: Restart JupyterHub
+  ansible.builtin.systemd:
+    name: jupyterhub
+    state: restarted

@@ -1,0 +1,34 @@
+---
+- name: Install system packages
+  ansible.builtin.apt:
+    name:
+    - python3
+    - python3-venv
+    - python3-pip
+    - nodejs
+    - npm
+    state: present
+    update_cache: yes
+
+- name: Create JupyterHub virtual environment
+  ansible.builtin.command:
+    cmd: python3 -m venv {{ jupyterhub_home }}
+    creates: "{{ jupyterhub_home }}/bin/python3"
+
+- name: Install wheel
+  ansible.builtin.pip:
+    name: wheel
+    virtualenv: "{{ jupyterhub_home }}"
+
+- name: Install JupyterHub and JupyterLab
+  ansible.builtin.pip:
+    name:
+    - jupyterhub
+    - jupyterlab
+    - ipywidgets
+    virtualenv: "{{ jupyterhub_home }}"
+
+- name: Install configurable-http-proxy
+  community.general.npm:
+    name: configurable-http-proxy
+    global: true

@@ -1,0 +1,9 @@
+---
+jupyterhub_home: /opt/jupyterhub
+
+jupyterhub_config_dir: /opt/jupyterhub/etc/jupyterhub
+
+jupyterhub_service_dir: /opt/jupyterhub/etc/systemd
+
+jupyterhub_port: 8000
+

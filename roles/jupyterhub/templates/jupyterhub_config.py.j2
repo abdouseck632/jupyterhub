@@ -1,0 +1,7 @@
+c = get_config()
+
+# Utiliser JupyterLab par défaut
+c.Spawner.default_url = '/lab'
+
+# Adresse d'écoute
+c.JupyterHub.bind_url = 'http://0.0.0.0:{{ jupyterhub_port }}'  

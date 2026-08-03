@@ -1,0 +1,17 @@
+[Unit]
+Description=JupyterHub
+After=syslog.target network.target
+
+
+[Service]
+User=root
+
+Environment="PATH=/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:{{ jupyterhub_home }}/bin"
+
+ExecStart={{ jupyterhub_home }}/bin/jupyterhub -f {{ jupyterhub_config_dir }}/jupyterhub_config.py
+
+Restart=always
+
+
+[Install]
+WantedBy=multi-user.target

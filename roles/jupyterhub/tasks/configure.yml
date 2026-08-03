@@ -1,0 +1,18 @@
+---
+- name: Create JupyterHub configuration directory
+  ansible.builtin.file:
+    path: "{{ jupyterhub_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Create JupyterHub configuration file
+  ansible.builtin.template:
+    src: jupyterhub_config.py.j2
+    dest: "{{ jupyterhub_config_dir }}/jupyterhub_config.py"
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+  - Restart JupyterHub

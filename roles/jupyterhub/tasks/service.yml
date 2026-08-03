@@ -1,0 +1,28 @@
+---
+- name: Install systemd service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/jupyterhub.service
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=JupyterHub
+      After=network.target
+
+      [Service]
+      User={{ jupyterhub_user }}
+      WorkingDirectory={{ jupyterhub_home }}
+      ExecStart={{ jupyterhub_home }}/venv/bin/jupyterhub -f /etc/jupyterhub/jupyterhub_config.py
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: yes
+
+- name: Enable service
+  ansible.builtin.systemd:
+    name: jupyterhub
+    enabled: yes
+    state: started

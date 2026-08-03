@@ -1,0 +1,7 @@
+---
+- name: Install JupyterHub
+  hosts: vm-test
+  become: true
+
+  roles:
+    - jupyterhub

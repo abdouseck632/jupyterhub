@@ -1,0 +1,32 @@
+---
+- name: Create systemd directory
+  ansible.builtin.file:
+    path: "{{ jupyterhub_service_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Deploy JupyterHub systemd service
+  ansible.builtin.template:
+    src: jupyterhub.service.j2
+    dest: "{{ jupyterhub_service_dir }}/jupyterhub.service"
+    mode: "0644"
+
+- name: Create systemd link
+  ansible.builtin.file:
+    src: "{{ jupyterhub_service_dir }}/jupyterhub.service"
+    dest: /etc/systemd/system/jupyterhub.service
+    state: link
+
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Enable JupyterHub service
+  ansible.builtin.systemd:
+    name: jupyterhub
+    enabled: true
+
+- name: Start JupyterHub service
+  ansible.builtin.systemd:
+    name: jupyterhub
+    state: started
