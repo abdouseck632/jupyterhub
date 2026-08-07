@@ -1,0 +1,69 @@
+from jupyterhub.auth import Authenticator
+from ldap3 import Server, Connection
+
+
+# ============================================
+# AUTHENTIFICATEUR LDAP PERSONNALISE
+# ============================================
+
+class LDAPAuth(Authenticator):
+
+    async def authenticate(self, handler, data):
+
+        username = data.get("username", "").strip().lower()
+        password = data.get("password", "")
+
+        if not username or not password:
+            return None
+
+        # DN utilisateur LDAP
+        user_dn = f"uid={username},ou=users,dc=example,dc=local"
+
+        try:
+            server = Server(
+                "localhost",
+                port=389,
+                use_ssl=False
+            )
+
+            conn = Connection(
+                server,
+                user=user_dn,
+                password=password,
+                auto_bind=True
+            )
+
+            if conn.bound:
+                conn.unbind()
+                return username
+
+            return None
+
+        except Exception as e:
+            print(f"Erreur LDAP : {e}")
+            return None
+
+
+
+# ============================================
+# CONFIGURATION JUPYTERHUB
+# ============================================
+
+c = get_config()
+
+# Utilisation de notre authentificateur
+c.JupyterHub.authenticator_class = LDAPAuth
+
+
+# Administrateurs JupyterHub
+c.Authenticator.admin_users = {
+    "user01",
+}
+
+
+# Démarrage JupyterLab
+c.Spawner.default_url = "/lab"
+
+
+# Port JupyterHub
+c.JupyterHub.bind_url = "http://:8000"

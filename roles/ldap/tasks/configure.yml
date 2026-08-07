@@ -1,0 +1,6 @@
+---
+- name: Vérifier que slapd est démarré
+  ansible.builtin.service:
+    name: slapd
+    state: started
+    enabled: true

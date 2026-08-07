@@ -1,0 +1,9 @@
+---
+- name: Installation LDAP
+  ansible.builtin.import_tasks: install.yml
+
+- name: Configuration LDAP
+  ansible.builtin.import_tasks: configure.yml
+  
+- name: Création utilisateurs LDAP
+  ansible.builtin.import_tasks: users.yml

@@ -4,15 +4,18 @@
     dest: /etc/systemd/system/jupyterhub.service
     mode: "0644"
     content: |
+      
       [Unit]
       Description=JupyterHub
       After=network.target
 
       [Service]
       User={{ jupyterhub_user }}
-      WorkingDirectory={{ jupyterhub_home }}
-      ExecStart={{ jupyterhub_home }}/venv/bin/jupyterhub -f /etc/jupyterhub/jupyterhub_config.py
+      Environment="PATH={{ jupyterhub_home }}/venv/bin:/usr/local/bin:/usr/bin:/bin"
+      WorkingDirectory=/opt/juyterhub
+      ExecStart={{ jupyterhub_home }}/venv/bin/jupyterhub -f {{ jupyterhub_config_dir }}/jupyterhub_config.py
       Restart=always
+      RestartSec=10
 
       [Install]
       WantedBy=multi-user.target

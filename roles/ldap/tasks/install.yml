@@ -1,0 +1,42 @@
+---
+- name: Installer les dépendances
+  ansible.builtin.apt:
+    name:
+    - debconf-utils
+    state: present
+    update_cache: true
+
+- name: Configuration du domaine LDAP
+  ansible.builtin.debconf:
+    name: slapd
+    question: slapd/domain
+    value: "{{ ldap_domain }}"
+    vtype: string
+
+- name: Organisation LDAP
+  ansible.builtin.debconf:
+    name: slapd
+    question: shared/organization
+    value: "{{ ldap_organization }}"
+    vtype: string
+
+- name: Mot de passe administrateur LDAP
+  ansible.builtin.debconf:
+    name: slapd
+    question: slapd/password1
+    value: "{{ ldap_admin_password }}"
+    vtype: password
+
+- name: Confirmation du mot de passe
+  ansible.builtin.debconf:
+    name: slapd
+    question: slapd/password2
+    value: "{{ ldap_admin_password }}"
+    vtype: password
+
+- name: Installer OpenLDAP
+  ansible.builtin.apt:
+    name:
+    - slapd
+    - ldap-utils
+    state: present

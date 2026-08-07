@@ -1,0 +1,83 @@
+dn: ou=users,dc=example,dc=local
+objectClass: organizationalUnit
+ou: users
+
+
+dn: uid=user01,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User01
+sn: User01
+uid: user01
+userPassword: test01
+
+
+dn: uid=user02,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User02
+sn: User02
+uid: user02
+userPassword: test02
+
+
+dn: uid=user03,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User03
+sn: User03
+uid: user03
+userPassword: test03
+
+
+dn: uid=user04,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User04
+sn: User04
+uid: user04
+userPassword: test04
+
+
+dn: uid=user05,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User05
+sn: User05
+uid: user05
+userPassword: test05
+
+
+dn: uid=user06,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User06
+sn: User06
+uid: user06
+userPassword: test06
+
+
+dn: uid=user07,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User07
+sn: User07
+uid: user07
+userPassword: test07
+
+
+dn: uid=user08,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User08
+sn: User08
+uid: user08
+userPassword: test08
+
+
+dn: uid=user09,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User09
+sn: User09
+uid: user09
+userPassword: test09
+
+
+dn: uid=user10,ou=users,dc=example,dc=local
+objectClass: inetOrgPerson
+cn: User10
+sn: User10
+uid: user10
+userPassword: test10

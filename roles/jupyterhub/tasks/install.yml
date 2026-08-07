@@ -10,25 +10,42 @@
     state: present
     update_cache: yes
 
-- name: Create JupyterHub virtual environment
+- name: Create JupyterHub directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+  - "{{ jupyterhub_home }}"
+  - "{{ jupyterhub_config_dir }}"
+
+- name: Create Python virtual environment
   ansible.builtin.command:
-    cmd: python3 -m venv {{ jupyterhub_home }}
+    cmd: python3 -m venv "{{ jupyterhub_home }}"
     creates: "{{ jupyterhub_home }}/bin/python3"
 
-- name: Install wheel
+- name: Upgrade pip
   ansible.builtin.pip:
-    name: wheel
+    name:
+    - pip
+    - setuptools
+    - wheel
     virtualenv: "{{ jupyterhub_home }}"
 
-- name: Install JupyterHub and JupyterLab
+- name: Install JupyterHub packages
   ansible.builtin.pip:
     name:
     - jupyterhub
     - jupyterlab
+    - notebook
     - ipywidgets
+    - jupyterhub-ldapauthenticator
+    - ldap3
     virtualenv: "{{ jupyterhub_home }}"
 
 - name: Install configurable-http-proxy
   community.general.npm:
     name: configurable-http-proxy
-    global: true
+    global: yes

@@ -1,0 +1,5 @@
+---
+# defaults file for ldap
+ldap_domain:  example.local
+ldap_organization: Example
+ldap_admin_password: admin

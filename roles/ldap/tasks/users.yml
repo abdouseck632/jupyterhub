@@ -1,0 +1,19 @@
+---
+- name: Copier le fichier LDIF utilisateurs
+  ansible.builtin.copy:
+    src: users.ldif
+    dest: /tmp/users.ldif
+
+- name: Vérifier si les utilisateurs LDAP existent
+  ansible.builtin.command:
+    cmd: >
+      ldapsearch -x -D "cn=admin,dc=example,dc=local" -w "{{ ldap_admin_password }}" -b "ou=users,dc=example,dc=local" "(uid=user01)"
+  register: ldap_users
+  changed_when: false
+  failed_when: false
+
+- name: Ajouter les utilisateurs LDAP
+  ansible.builtin.command:
+    cmd: >
+      ldapadd -x -D "cn=admin,dc=example,dc=local" -w "{{ ldap_admin_password }}" -f /tmp/users.ldif
+  when: ldap_users.rc != 0

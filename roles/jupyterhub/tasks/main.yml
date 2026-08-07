@@ -1,5 +1,5 @@
 ---
-- name: Install JupyterHub dependencies
+- name: Install JupyterHub
   ansible.builtin.import_tasks:
     file: install.yml
 

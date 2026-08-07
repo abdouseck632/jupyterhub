@@ -3,7 +3,21 @@ jupyterhub_home: /opt/jupyterhub
 
 jupyterhub_config_dir: /opt/jupyterhub/etc/jupyterhub
 
-jupyterhub_service_dir: /opt/jupyterhub/etc/systemd
+jupyterhub_user: root
 
 jupyterhub_port: 8000
 
+
+# LDAP
+ldap_server_address: localhost
+ldap_server_port: 389
+
+ldap_user_search_base: "ou=users,dc=example,dc=local"
+
+ldap_bind_dn_template:
+  - "uid={username},ou=users,dc=example,dc=local"
+
+
+# Administrateur JupyterHub
+jupyterhub_admin:
+  - user01

@@ -1,7 +1,24 @@
+from ldapauthenticator import LDAPAuthenticator
+
 c = get_config()
 
-# Utiliser JupyterLab par défaut
-c.Spawner.default_url = '/lab'
+# Authentification LDAP
+c.JupyterHub.authenticator_class = LDAPAuthenticator
 
-# Adresse d'écoute
-c.JupyterHub.bind_url = 'http://0.0.0.0:{{ jupyterhub_port }}'  
+# Serveur LDAP
+c.LDAPAuthenticator.server_address = "127.0.0.1"
+c.LDAPAuthenticator.server_port = 389
+c.LDAPAuthenticator.use_ssl = False
+
+# Les utilisateurs se connectent avec leur uid
+c.LDAPAuthenticator.bind_dn_template = [
+    "uid={username},ou=users,dc=example,dc=local"
+]
+
+# Administrateurs JupyterHub
+c.Authenticator.admin_users = {
+    "user01",
+}
+
+# JupyterLab par défaut
+c.Spawner.default_url = "/lab"
